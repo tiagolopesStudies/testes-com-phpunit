@@ -10,19 +10,29 @@ use Tiagolopes\Tdd\Model\Bid;
 class Appraiser
 {
     private(set) float $greatestValue;
+    private(set) float $lowestValue;
 
     public function __construct()
     {
-        $this->greatestValue = 0;
+        $this->greatestValue = $this->lowestValue = 0.0;
     }
 
     public function rate(Auction $auction): void
     {
         $bids = $auction->getBids();
-        $lastBid = end($bids);
-
-        if ($lastBid instanceof Bid) {
-            $this->greatestValue = $lastBid->getValue();
+        if (!empty($bids)) {
+            $this->greatestValue = $this->getGreatestValue($bids);
+            $this->lowestValue = $this->getLowestValue($bids);
         }
+    }
+
+    private function getGreatestValue(array $bids): float
+    {
+        return max(array_map(fn (Bid $bid) => $bid->getValue(), $bids));
+    }
+
+    private function getLowestValue(array $bids): float
+    {
+        return min(array_map(fn (Bid $bid) => $bid->getValue(), $bids));
     }
 }
