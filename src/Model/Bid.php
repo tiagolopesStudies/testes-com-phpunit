@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tiagolopes\Tdd\Model;
 
 class Bid
@@ -10,12 +12,12 @@ class Bid
     ) {
     }
 
-    public function getUsuario(): User
+    public function getUser(): User
     {
         return $this->user;
     }
 
-    public function getValor(): float
+    public function getValue(): float
     {
         return $this->value;
     }

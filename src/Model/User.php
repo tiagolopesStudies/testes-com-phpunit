@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tiagolopes\Tdd\Model;
 
 class User
@@ -8,7 +10,7 @@ class User
     {
     }
 
-    public function getNome(): string
+    public function getName(): string
     {
         return $this->name;
     }

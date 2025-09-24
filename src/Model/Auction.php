@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tiagolopes\Tdd\Model;
 
 class Auction
@@ -21,7 +23,7 @@ class Auction
     /**
      * @return Bid[]
      */
-    public function getLances(): array
+    public function getBids(): array
     {
         return $this->bids;
     }
